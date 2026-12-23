@@ -1,20 +1,14 @@
 package com.codeetoasty.colwater;
-
-import com.codeetoasty.colwater.registry.ModBlocks;
-import com.codeetoasty.colwater.registry.ModFluids;
-import com.codeetoasty.colwater.registry.ModItems;
+import com.codeetoasty.colwater.registry.*;
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.resource.ResourceFinder;
-import net.minecraft.resource.ResourceManager;
-
+import net.minecraft.resources.Identifier;
 public class ColoredWater implements ModInitializer {
-
     public static final String MOD_ID = "colwater";
-
-    @Override
-    public void onInitialize(){
-            new ModFluids();
-            new ModItems();
-            new ModBlocks();
+    public static Identifier id(String path) { return Identifier.fromNamespaceAndPath(MOD_ID, path); }
+    @Override public void onInitialize() {
+        ModParticles.register();
+        ModFluids.register();
+        ModBlocks.register();
+        ModItems.register();
     }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "colwater:dyable_water_bucket",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "colwater:green_bucket"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "i i",
+    "iPi",
+    " i "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "P": "minecraft:potion"
+  },
+  "result": {
+    "count": 1,
+    "id": "colwater:dyable_water_bucket"
+  },
+  "group": "colwater"
+}

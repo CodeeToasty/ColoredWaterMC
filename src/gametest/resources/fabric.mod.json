@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "colwater_test",
+  "version": "1.0.0",
+  "environment": "client",
+  "depends": {
+    "colwater": "*",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.codeetoasty.colwater.PortGameTest",
+      "com.codeetoasty.colwater.MixingGameTest"
+    ]
+  }
+}
