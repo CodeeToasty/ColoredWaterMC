@@ -65,6 +65,33 @@ class ColoredFluidMixingTest {
     }
 
     @Test
+    void everyIceVariantRestoresItsOriginalFluidAndGlowingIceEmitsLight() {
+        ModFluids.ALL.forEach((name, fluid) -> {
+            var ice = (ColoredIceBlock) ModBlocks.getIce(name);
+            assertSame(fluid, ice.meltsInto().getFluidState().getType(), name);
+            assertEquals(name.startsWith("glow_") ? 15 : 0, ice.defaultBlockState().getLightEmission(), name);
+            assertSame(ice, ModBlocks.iceFor(ModBlocks.get(name)), name);
+        });
+    }
+
+    @Test
+    void glowingIceIgnoresItsOwnLightButDetectsExternalLightAndObstructions() {
+        ServerLevel level = mock(ServerLevel.class);
+        when(level.hasChunkAt(any(BlockPos.class))).thenReturn(true);
+        when(level.getBlockState(any(BlockPos.class))).thenReturn(Blocks.AIR.defaultBlockState());
+        BlockState ice = ModBlocks.getIce("glow_green").defaultBlockState();
+        when(level.getBlockState(POS)).thenReturn(ice);
+        int threshold = 11 - ice.getLightDampening();
+        assertFalse(ExternalBlockLight.exceeds(level, POS, threshold));
+        when(level.getBlockState(POS.east())).thenReturn(Blocks.GLOWSTONE.defaultBlockState());
+        assertTrue(ExternalBlockLight.exceeds(level, POS, threshold));
+        when(level.getBlockState(any(BlockPos.class))).thenReturn(Blocks.STONE.defaultBlockState());
+        when(level.getBlockState(POS)).thenReturn(ice);
+        when(level.getBlockState(POS.east().east())).thenReturn(Blocks.GLOWSTONE.defaultBlockState());
+        assertFalse(ExternalBlockLight.exceeds(level, POS, threshold));
+    }
+
+    @Test
     void mixtureAndFlowLevelSurviveBlockStateSerialization() {
         BlockState mixed = ModBlocks.get("light_blue").defaultBlockState()
                 .setValue(LiquidBlock.LEVEL, 11).setValue(MixedLiquidBlock.MIXED, true);

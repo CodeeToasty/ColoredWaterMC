@@ -4,7 +4,10 @@
   "package": "com.codeetoasty.colwater.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "EntityMixin"
+    "EntityMixin",
+    "BiomeFreezeMixin",
+    "ServerFreezeMixin",
+    "WorldgenFreezeMixin"
   ],
   "client": [],
   "injectors": {
